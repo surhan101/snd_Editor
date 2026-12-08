@@ -9,6 +9,11 @@
   "editor_settings_section",
   "apply_on_all_default_editors",
   "sanad_editor_items",
+  "behavior_section",
+  "editor_preset",
+  "freeze_on_workflow_states",
+  "column_break_behavior",
+  "allow_smart_vars_for_template_managers",
   "data_4",
   "toolbar",
   "column_break_6",
@@ -42,10 +47,44 @@
    "label": "Editor Settings"
   },
   {
-   "fieldname": "data_4",
-   "fieldtype": "Section Break"
+   "fieldname": "behavior_section",
+   "fieldtype": "Section Break",
+   "label": "Behavior & Governance"
   },
   {
+   "default": "Professional V2.3",
+   "description": "Use 'Professional V2.3' for full A4 layout, Quickbars, Word import, and Sanad tools. Switch to 'Custom' only if you want to override toolbar/plugins/menubar manually.",
+   "fieldname": "editor_preset",
+   "fieldtype": "Select",
+   "label": "Editor Toolbar Preset",
+   "options": "Professional V2.3\nCustom"
+  },
+  {
+   "default": "1",
+   "description": "When enabled, documents in Approved/Cancelled/Rejected/Closed workflow_state or status become read-only even when docstatus = 0.",
+   "fieldname": "freeze_on_workflow_states",
+   "fieldtype": "Check",
+   "label": "Freeze Editor on Approved / Closed Workflow States"
+  },
+  {
+   "fieldname": "column_break_behavior",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "description": "When disabled (recommended), only System Managers can insert Jinja smart variables ({x}).",
+   "fieldname": "allow_smart_vars_for_template_managers",
+   "fieldtype": "Check",
+   "label": "Allow Smart Variables ({x}) for Template Managers"
+  },
+  {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
+   "fieldname": "data_4",
+   "fieldtype": "Section Break",
+   "label": "Custom Toolbar, Plugins & Menubar"
+  },
+  {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
    "fieldname": "toolbar",
    "fieldtype": "Small Text",
    "label": "Toolbar"
@@ -55,16 +94,19 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
    "fieldname": "toolbar_options",
    "fieldtype": "Small Text",
    "label": "Toolbar Options",
    "read_only": 1
   },
   {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
    "fieldname": "section_break_8",
    "fieldtype": "Section Break"
   },
   {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
    "fieldname": "plugins",
    "fieldtype": "Small Text",
    "label": "Plugins"
@@ -74,16 +116,19 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
    "fieldname": "plugins_options",
    "fieldtype": "Small Text",
    "label": "Plugins Options",
    "read_only": 1
   },
   {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
    "fieldname": "section_break_12",
    "fieldtype": "Section Break"
   },
   {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
    "fieldname": "menubar",
    "fieldtype": "Small Text",
    "label": "Menubar"
@@ -93,6 +138,7 @@
    "fieldtype": "Column Break"
   },
   {
+   "depends_on": "eval: doc.editor_preset == 'Custom'",
    "fieldname": "menubar_options",
    "fieldtype": "Small Text",
    "label": "Menubar Options",
@@ -102,7 +148,7 @@
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2024-03-29 07:10:56.581855",
+ "modified": "2026-12-01 22:38:00.000000",
  "modified_by": "Administrator",
  "module": "Snd Tinymce Editor",
  "name": "SND Editor Settings",

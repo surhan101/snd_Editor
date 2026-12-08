@@ -13,16 +13,19 @@ app_license = "MIT"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/snd_tinymce_editor/css/snd_tinymce_editor.css"
 # app_include_js = "/assets/snd_tinymce_editor/js/snd_tinymce_editor.js"
-app_include_css = "/assets/snd_tinymce_editor/css/snd_tinymce_editor.css?v=2.2"
+app_include_css = [
+    "/assets/snd_tinymce_editor/css/snd_tinymce_editor.css?v=2.3",
+    "/assets/snd_tinymce_editor/css/snd_content_styles.css?v=2.3",
+]
 app_include_js = [
     # "https://cdnjs.cloudflare.com/ajax/libs/tinymce/6.2.0/tinymce.min.js",
-    "/assets/snd_tinymce_editor/tinymce/tinymce.js?v=2.2",
-    "/assets/snd_tinymce_editor/js/mammoth.browser.min.js?v=2.2",
-    "/assets/snd_tinymce_editor/js/snd_tinymce_editor.js?v=2.2"
+    "/assets/snd_tinymce_editor/tinymce/tinymce.js?v=2.3",
+    "/assets/snd_tinymce_editor/js/mammoth.browser.min.js?v=2.3",
+    "/assets/snd_tinymce_editor/js/snd_tinymce_editor.js?v=2.3"
 ]
 
 # include js, css files in header of web template
-# web_include_css = "/assets/snd_tinymce_editor/css/snd_tinymce_editor.css"
+web_include_css = "/assets/snd_tinymce_editor/css/snd_content_styles.css?v=2.3"
 # web_include_js = "/assets/snd_tinymce_editor/js/snd_tinymce_editor.js"
 
 # include custom scss in every website theme (without file extension ".scss")
@@ -70,8 +73,7 @@ app_include_js = [
 # Installation
 # ------------
 
-# before_install = "snd_tinymce_editor.install.before_install"
-# after_install = "snd_tinymce_editor.install.after_install"
+after_install = "snd_tinymce_editor.setup_defaults.after_install"
 
 # Uninstallation
 # ------------
@@ -89,13 +91,15 @@ app_include_js = [
 # -----------
 # Permissions evaluated in scripted ways
 
-# permission_query_conditions = {
-#	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
-# }
-#
-# has_permission = {
-#	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+permission_query_conditions = {
+	"Sanad Document Template": "snd_tinymce_editor.snd_tinymce_editor.permissions.get_template_permission_query_conditions",
+	"Sanad Template Usage Log": "snd_tinymce_editor.snd_tinymce_editor.permissions.get_usage_log_permission_query_conditions",
+}
+
+has_permission = {
+	"Sanad Document Template": "snd_tinymce_editor.snd_tinymce_editor.permissions.has_template_permission",
+	"Sanad Template Usage Log": "snd_tinymce_editor.snd_tinymce_editor.permissions.has_usage_log_permission",
+}
 
 # DocType Class
 # ---------------

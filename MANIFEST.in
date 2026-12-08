@@ -14,5 +14,8 @@ recursive-include snd_tinymce_editor *.md
 recursive-include snd_tinymce_editor *.png
 recursive-include snd_tinymce_editor *.py
 recursive-include snd_tinymce_editor *.svg
+recursive-include snd_tinymce_editor *.ttf
+recursive-include snd_tinymce_editor *.woff
+recursive-include snd_tinymce_editor *.woff2
 recursive-include snd_tinymce_editor *.txt
 recursive-exclude snd_tinymce_editor *.pyc

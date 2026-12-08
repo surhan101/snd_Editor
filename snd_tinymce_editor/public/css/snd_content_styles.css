@@ -1,0 +1,187 @@
+/* ─── Offline Local Arabic Fonts (Cairo, Almarai, Tajawal, Amiri) ─── */
+@font-face {
+    font-family: 'Cairo';
+    src: url('/assets/snd_tinymce_editor/fonts/Cairo.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Almarai';
+    src: url('/assets/snd_tinymce_editor/fonts/Almarai-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Almarai';
+    src: url('/assets/snd_tinymce_editor/fonts/Almarai-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Tajawal';
+    src: url('/assets/snd_tinymce_editor/fonts/Tajawal-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Tajawal';
+    src: url('/assets/snd_tinymce_editor/fonts/Tajawal-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Amiri';
+    src: url('/assets/snd_tinymce_editor/fonts/Amiri-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Amiri';
+    src: url('/assets/snd_tinymce_editor/fonts/Amiri-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ─── Sanad Callout Boxes (Fallback for class-based HTML) ─── */
+.snd-box-info {
+    background-color: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-right: 5px solid #0284c7;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    color: #0369a1;
+}
+.snd-box-warning {
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    border-right: 5px solid #d97706;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    color: #92400e;
+}
+.snd-box-danger {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-right: 5px solid #dc2626;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    color: #991b1b;
+}
+.snd-box-success {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-right: 5px solid #16a34a;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    color: #166534;
+}
+.snd-box-gold {
+    background-color: #fffdf0;
+    border: 1px solid #fef08a;
+    border-right: 5px solid #ca8a04;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    color: #854d0e;
+}
+.snd-box-gray {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-right: 5px solid #64748b;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    color: #334155;
+}
+
+/* ─── Status Badges ─── */
+.snd-badge-red {
+    display: inline-block;
+    background-color: #ef4444;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10pt;
+    font-weight: bold;
+}
+.snd-badge-green {
+    display: inline-block;
+    background-color: #10b981;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10pt;
+    font-weight: bold;
+}
+.snd-badge-blue {
+    display: inline-block;
+    background-color: #2563eb;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10pt;
+    font-weight: bold;
+}
+.snd-badge-orange {
+    display: inline-block;
+    background-color: #f97316;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10pt;
+    font-weight: bold;
+}
+.snd-badge-purple {
+    display: inline-block;
+    background-color: #8b5cf6;
+    color: #ffffff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10pt;
+    font-weight: bold;
+}
+
+/* ─── Optional Table & Quote Helpers ─── */
+.snd-table-blue th {
+    background-color: #0f4c81;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+}
+.snd-table-striped tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+.snd-table-compact th, .snd-table-compact td {
+    padding: 5px 8px;
+    font-size: 10.5pt;
+}
+blockquote.snd-quote {
+    margin: 16px 0;
+    padding: 10px 18px;
+    border-right: 4px solid #0f4c81;
+    background-color: #f8fafc;
+    color: #334155;
+    font-style: italic;
+}
+code.snd-code-inline {
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+}

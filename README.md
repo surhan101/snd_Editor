@@ -1,12 +1,22 @@
-# SND TinyMCE Rich Text Editor V2.2 📝✨
+# SND TinyMCE Rich Text Editor V2.3 📝✨
 
-> **محرر نصوص متقدم واحترافي لبيئة Frappe / ERPNext مبني على TinyMCE 7 بتصميم صفحة A4 المستمرة، استيراد ملفات Word (.docx)، نظام نماذج الإدارات والدوائر، وتقارير تتبع الاستخدام.**
+> **محرر نصوص متقدم واحترافي لبيئة Frappe / ERPNext مبني على TinyMCE 7 بتصميم صفحة A4 المستمرة، متوافق مع PostgreSQL و MariaDB، يعمل 100% بدون إنترنت، مع استيراد ملفات Word (.docx)، حوكمة نماذج الإدارات، وتقارير تتبع الاستخدام.**
 > 
-> *Enterprise-grade TinyMCE 7 Rich Text Editor integration for Frappe / ERPNext featuring a continuous A4 page layout, one-click MS Word (.docx) import, department-based template governance, audit usage reports, floating quickbars, and ultra-high performance for large documents.*
+> *Enterprise-grade TinyMCE 7 Rich Text Editor integration for Frappe / ERPNext featuring full PostgreSQL & MariaDB support, 100% offline-first bundled Arabic fonts, continuous A4 layout, inline print styles, one-click MS Word (.docx) import, department-based template governance, and audit usage reports.*
 
 ---
 
-## 🌟 أبرز المميزات الجديدة في الإصدار 2.2 (What's New in V2.2)
+## 🔥 أبرز ترقيات الإصدار V2.3 (Enterprise & Multi-Server Ready)
+
+- **🐘 دعم كامل لقواعد بيانات PostgreSQL و MariaDB:** كتابة جميع الاستعلامات والصلاحيات والتقارير والـ Patches عبر `frappe.qb` ومعايير ANSI SQL لتعمل بكفاءة على أي محرك قاعدة بيانات.
+- **🌐 عمل 100% بدون إنترنت (True Offline-First):** تضمين الخطوط العربية القياسية محلياً (`Cairo`, `Almarai`, `Tajawal`, `Amiri`) بصيغة `.ttf` داخل `public/fonts/` بدون أي استدعاءات خارجية لـ Google Fonts أو CDNs.
+- **🖨️ تطابق الطباعة وPDF وحماية المعاملات السابقة:** حقن التنسيقات كـ `inline styles` لـ (الصناديق والشارات والاقتباسات) وإزالة `!important` عن تلوين الجداول القديمة، مما يحافظ على شكل المعاملات السابقة ويضمن تطابق المحرر مع `wkhtmltopdf` وأي Print Format.
+- **🛡️ حوكمة وصلاحيات على مستوى الإطار:** عزل الإدارات عبر `permission_query_conditions` و `has_permission`، وحصر `{x} متغير` (Jinja) بمسؤولي النظام، وإنشاء دور `Sanad Template Manager` تلقائياً عبر `patches.txt`.
+- **⚙️ ترحيل غير تخريبي وإعدادات مرنة:** فصل `after_install` عن `after_migrate` لمنع تعديل إعدادات السيرفرات المحدَّثة، مع خيار `Editor Toolbar Preset` (`Professional V2.3` / `Custom`)، وتفعيل تجميد حالات الـ Workflow، ومزامنة مباشرة عبر `parse_validate_and_set_in_model` قبل الحفظ و `before_workflow_action`.
+
+---
+
+## 🌟 المميزات الأساسية (Core Features)
 
 ### 📥 1. استيراد ملفات مايكروسوفت وورد (One-Click Word .docx Import)
 - زر مباشر في شريط الأدوات والقوائم: **📥 استيراد Word (.docx)**.

@@ -3,9 +3,15 @@
 
 frappe.ui.form.on('SND Editor Settings', {
 	refresh: function(frm) {
-		frm.set_value('toolbar_options', 'undo redo | bold italic underline strikethrough | fontfamily fontsize blocks | alignleft aligncenter alignright alignjustify | ltr rtl | outdent indent |  numlist bullist checklist |  forecolor backcolor casechange permanentpen formatpainter removeformat | pagebreak | charmap emoticons | fullscreen  preview print | insertfile image media pageembed template link anchor codesample | showcomments addcomment | footnotes | mergetags');
-		frm.set_value('plugins_options', 'preview importcss searchreplace autolink  directionality code visualblocks visualchars fullscreen image link media codesample table charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help charmap quickbars emoticons accordion');
-		frm.set_value('menubar_options', 'file edit view insert format tools table help');
+		frm.set_value(
+			'toolbar_options',
+			'undo redo | fontfamily fontsize blocks styles | lineheight | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | ltr rtl | numlist bullist | outdent indent | subscript superscript | blockquote hr pagebreak insertdatetime | charmap emoticons | link image media accordion | table snd_cell_align_btn | sanad_templates_btn sanad_snippets_btn snd_import_word_btn smart_vars_btn | removeformat searchreplace visualblocks fullscreen code preview'
+		);
+		frm.set_value(
+			'plugins_options',
+			'accordion advlist anchor autolink autoresize autosave charmap code codesample directionality emoticons fullscreen help image importcss insertdatetime link lists media nonbreaking pagebreak preview quickbars save searchreplace table visualblocks visualchars wordcount'
+		);
+		frm.set_value('menubar_options', 'file edit view insert format tools table sanad_menu');
 		frm.refresh_field('menubar_options');
 	}
 });

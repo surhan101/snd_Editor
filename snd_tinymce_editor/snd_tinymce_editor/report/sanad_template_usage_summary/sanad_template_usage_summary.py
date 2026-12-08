@@ -1,175 +1,170 @@
 import frappe
 from frappe import _
+from frappe.query_builder import Case, Order, functions as fn
+
 
 def execute(filters=None):
-    columns = get_columns()
-    data, chart, report_summary = get_data(filters)
-    return columns, data, None, chart, report_summary
+	columns = get_columns()
+	data, chart, report_summary = get_data(filters or {})
+	return columns, data, None, chart, report_summary
+
 
 def get_columns():
-    return [
-        {
-            "label": _("اسم النموذج"),
-            "fieldname": "template_name",
-            "fieldtype": "Link",
-            "options": "Sanad Document Template",
-            "width": 240
-        },
-        {
-            "label": _("التصنيف"),
-            "fieldname": "category",
-            "fieldtype": "Data",
-            "width": 140
-        },
-        {
-            "label": _("الإدارة / الدائرة"),
-            "fieldname": "department",
-            "fieldtype": "Link",
-            "options": "Sanad Department",
-            "width": 200
-        },
-        {
-            "label": _("نطاق النموذج"),
-            "fieldname": "scope",
-            "fieldtype": "Data",
-            "width": 110
-        },
-        {
-            "label": _("مرات الاستخدام"),
-            "fieldname": "total_usage",
-            "fieldtype": "Int",
-            "width": 130
-        },
-        {
-            "label": _("المستخدمون الفريدون"),
-            "fieldname": "unique_users",
-            "fieldtype": "Int",
-            "width": 140
-        },
-        {
-            "label": _("آخر مستخدم"),
-            "fieldname": "last_user",
-            "fieldtype": "Data",
-            "width": 160
-        },
-        {
-            "label": _("آخر تاريخ استخدام"),
-            "fieldname": "last_used",
-            "fieldtype": "Datetime",
-            "width": 160
-        },
-        {
-            "label": _("أكثر مستند مرتبط"),
-            "fieldname": "top_doctype",
-            "fieldtype": "Data",
-            "width": 150
-        }
-    ]
+	return [
+		{
+			"label": _("اسم النموذج"),
+			"fieldname": "template_name",
+			"fieldtype": "Link",
+			"options": "Sanad Document Template",
+			"width": 240,
+		},
+		{
+			"label": _("التصنيف"),
+			"fieldname": "category",
+			"fieldtype": "Data",
+			"width": 140,
+		},
+		{
+			"label": _("الإدارة / الدائرة"),
+			"fieldname": "department",
+			"fieldtype": "Link",
+			"options": "Sanad Department",
+			"width": 200,
+		},
+		{
+			"label": _("نطاق النموذج"),
+			"fieldname": "scope",
+			"fieldtype": "Data",
+			"width": 110,
+		},
+		{
+			"label": _("مرات الاستخدام"),
+			"fieldname": "total_usage",
+			"fieldtype": "Int",
+			"width": 130,
+		},
+		{
+			"label": _("المستخدمون الفريدون"),
+			"fieldname": "unique_users",
+			"fieldtype": "Int",
+			"width": 140,
+		},
+		{
+			"label": _("آخر مستخدم"),
+			"fieldname": "last_user",
+			"fieldtype": "Data",
+			"width": 160,
+		},
+		{
+			"label": _("آخر تاريخ استخدام"),
+			"fieldname": "last_used",
+			"fieldtype": "Datetime",
+			"width": 160,
+		},
+		{
+			"label": _("أكثر مستند مرتبط"),
+			"fieldname": "top_doctype",
+			"fieldtype": "Data",
+			"width": 150,
+		},
+	]
+
 
 def get_data(filters):
-    conditions = []
-    values = {}
+	log = frappe.qb.DocType("Sanad Template Usage Log")
 
-    if filters.get("from_date"):
-        conditions.append("DATE(l.usage_timestamp) >= %(from_date)s")
-        values["from_date"] = filters.get("from_date")
+	total_usage_col = fn.Count(log.name).as_("total_usage")
+	last_used_col = fn.Max(log.usage_timestamp).as_("last_used")
+	scope_expr = Case().when(log.is_public == 1, "عام (الجميع)").else_("خاص بالإدارة").as_("scope")
 
-    if filters.get("to_date"):
-        conditions.append("DATE(l.usage_timestamp) <= %(to_date)s")
-        values["to_date"] = filters.get("to_date")
+	query = (
+		frappe.qb.from_(log)
+		.select(
+			log.template.as_("template_name"),
+			log.category,
+			fn.Coalesce(log.department, "عام لجميع الإدارات").as_("department"),
+			scope_expr,
+			total_usage_col,
+			fn.Count(log.user).distinct().as_("unique_users"),
+			fn.Max(log.user_fullname).as_("last_user"),
+			last_used_col,
+			fn.Coalesce(fn.Max(log.target_doctype), "غير محدد").as_("top_doctype"),
+		)
+		.groupby(log.template, log.category, log.department, log.is_public)
+		.orderby(total_usage_col, order=Order.desc)
+		.orderby(last_used_col, order=Order.desc)
+	)
 
-    if filters.get("department"):
-        conditions.append("l.department = %(department)s")
-        values["department"] = filters.get("department")
+	if filters.get("from_date"):
+		query = query.where(log.usage_timestamp >= f"{filters.get('from_date')} 00:00:00")
 
-    if filters.get("template"):
-        conditions.append("l.template = %(template)s")
-        values["template"] = filters.get("template")
+	if filters.get("to_date"):
+		query = query.where(log.usage_timestamp <= f"{filters.get('to_date')} 23:59:59.999999")
 
-    if filters.get("category"):
-        conditions.append("l.category = %(category)s")
-        values["category"] = filters.get("category")
+	if filters.get("department"):
+		query = query.where(log.department == filters.get("department"))
 
-    if filters.get("user"):
-        conditions.append("l.user = %(user)s")
-        values["user"] = filters.get("user")
+	if filters.get("template"):
+		query = query.where(log.template == filters.get("template"))
 
-    where_clause = (" WHERE " + " AND ".join(conditions)) if conditions else ""
+	if filters.get("category"):
+		query = query.where(log.category == filters.get("category"))
 
-    query = f"""
-        SELECT 
-            l.template as template_name,
-            l.category,
-            COALESCE(l.department, 'عام لجميع الإدارات') as department,
-            CASE WHEN l.is_public = 1 THEN 'عام (الجميع)' ELSE 'خاص بالإدارة' END as scope,
-            COUNT(l.name) as total_usage,
-            COUNT(DISTINCT l.user) as unique_users,
-            MAX(l.user_fullname) as last_user,
-            MAX(l.usage_timestamp) as last_used,
-            COALESCE(MAX(l.target_doctype), 'غير محدد') as top_doctype
-        FROM `tabSanad Template Usage Log` l
-        {where_clause}
-        GROUP BY l.template, l.category, l.department, l.is_public
-        ORDER BY total_usage DESC, last_used DESC
-    """
+	if filters.get("user"):
+		query = query.where(log.user == filters.get("user"))
 
-    data = frappe.db.sql(query, values, as_dict=True)
+	data = query.run(as_dict=True)
 
-    # حساب الإحصائيات العامة ومخطط الرسم البياني
-    total_usages = sum(d.get("total_usage", 0) for d in data)
-    dept_usage = {}
-    top_template = data[0].get("template_name") if data else _("لا يوجد بعد")
+	total_usages = sum(d.get("total_usage", 0) for d in data)
+	dept_usage = {}
+	top_template = data[0].get("template_name") if data else _("لا يوجد بعد")
 
-    for d in data:
-        dept = d.get("department") or _("عام")
-        dept_usage[dept] = dept_usage.get(dept, 0) + d.get("total_usage", 0)
+	for d in data:
+		dept = d.get("department") or _("عام")
+		dept_usage[dept] = dept_usage.get(dept, 0) + d.get("total_usage", 0)
 
-    # إعداد المخطط البياني (Chart)
-    chart_labels = list(dept_usage.keys())[:7]
-    chart_values = [dept_usage[k] for k in chart_labels]
+	chart_labels = list(dept_usage.keys())[:7]
+	chart_values = [dept_usage[k] for k in chart_labels]
 
-    chart = {
-        "data": {
-            "labels": chart_labels,
-            "datasets": [
-                {
-                    "name": _("مرات الاستخدام"),
-                    "values": chart_values
-                }
-            ]
-        },
-        "type": "bar",
-        "colors": ["#0f4c81", "#2563eb", "#10b981", "#f59e0b", "#8b5cf6"]
-    } if chart_labels else None
+	chart = (
+		{
+			"data": {
+				"labels": chart_labels,
+				"datasets": [{"name": _("مرات الاستخدام"), "values": chart_values}],
+			},
+			"type": "bar",
+			"colors": ["#0f4c81", "#2563eb", "#10b981", "#f59e0b", "#8b5cf6"],
+		}
+		if chart_labels
+		else None
+	)
 
-    # بطاقات الملخص الإحصائي (KPI Summary Cards)
-    top_dept = max(dept_usage, key=dept_usage.get) if dept_usage else _("لا يوجد")
-    report_summary = [
-        {
-            "value": total_usages,
-            "label": _("إجمالي استخدامات النماذج"),
-            "datatype": "Int",
-            "indicator": "Blue"
-        },
-        {
-            "value": len(data),
-            "label": _("عدد النماذج المفعلة المستخدمة"),
-            "datatype": "Int",
-            "indicator": "Green"
-        },
-        {
-            "value": top_dept,
-            "label": _("أكثر الإدارات استخداماً"),
-            "datatype": "Data",
-            "indicator": "Purple"
-        },
-        {
-            "value": top_template,
-            "label": _("النموذج الأكثر طلباً"),
-            "datatype": "Data",
-            "indicator": "Orange"
-        }
-    ]
+	top_dept = max(dept_usage, key=dept_usage.get) if dept_usage else _("لا يوجد")
+	report_summary = [
+		{
+			"value": total_usages,
+			"label": _("إجمالي استخدامات النماذج"),
+			"datatype": "Int",
+			"indicator": "Blue",
+		},
+		{
+			"value": len(data),
+			"label": _("عدد النماذج المفعلة المستخدمة"),
+			"datatype": "Int",
+			"indicator": "Green",
+		},
+		{
+			"value": top_dept,
+			"label": _("أكثر الإدارات استخداماً"),
+			"datatype": "Data",
+			"indicator": "Purple",
+		},
+		{
+			"value": top_template,
+			"label": _("النموذج الأكثر طلباً"),
+			"datatype": "Data",
+			"indicator": "Orange",
+		},
+	]
 
-    return data, chart, report_summary
-
+	return data, chart, report_summary

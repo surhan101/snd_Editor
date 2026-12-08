@@ -74,7 +74,7 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-10-30 05:00:00.000000",
+ "modified": "2026-12-01 22:38:00.000000",
  "modified_by": "Administrator",
  "module": "Snd Tinymce Editor",
  "name": "Sanad Department",
@@ -104,10 +104,6 @@
    "role": "Sanad Template Manager",
    "share": 1,
    "write": 1
-  },
-  {
-   "read": 1,
-   "role": "All"
   }
  ],
  "search_fields": "department_name,code",
